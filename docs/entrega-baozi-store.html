@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Entrega — API REST Baozi Store</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm 16mm 18mm 16mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: #1f2937;
+      line-height: 1.5;
+      font-size: 10.5pt;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      border-bottom: 3px solid #1d4ed8;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 18pt;
+      color: #1e3a8a;
+    }
+    header .meta {
+      font-size: 9.5pt;
+      color: #4b5563;
+      margin-top: 4px;
+    }
+    h2 {
+      color: #1e3a8a;
+      font-size: 13pt;
+      border-left: 4px solid #2563eb;
+      padding-left: 8px;
+      margin-top: 20px;
+      margin-bottom: 8px;
+      page-break-after: avoid;
+    }
+    h3 {
+      color: #374151;
+      font-size: 11pt;
+      margin-top: 12px;
+      margin-bottom: 6px;
+      page-break-after: avoid;
+    }
+    .story-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 12px 14px;
+    }
+    .uml-container {
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 6px;
+      padding: 10px;
+      page-break-inside: avoid;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      margin-bottom: 12px;
+      font-size: 9.5pt;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 6px 8px;
+      text-align: left;
+    }
+    th {
+      background: #eff6ff;
+      color: #1e3a8a;
+    }
+    code {
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-family: Consolas, monospace;
+      font-size: 9pt;
+    }
+    .postman-card {
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      overflow: hidden;
+      page-break-inside: avoid;
+    }
+    .postman-head {
+      background: #1f2937;
+      color: #f9fafb;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: Consolas, monospace;
+      font-size: 9.2pt;
+    }
+    .method {
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 3px;
+      margin-right: 8px;
+      font-size: 8.5pt;
+    }
+    .m-post { background: #d97706; color: #fff; }
+    .m-get { background: #059669; color: #fff; }
+    .m-delete { background: #dc2626; color: #fff; }
+    .status-badge {
+      background: #10b981;
+      color: #064e3b;
+      font-weight: bold;
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 8.5pt;
+    }
+    .postman-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 8px 10px;
+      background: #f9fafb;
+    }
+    .postman-body.single {
+      grid-template-columns: 1fr;
+    }
+    .pane-label {
+      font-size: 8pt;
+      font-weight: bold;
+      color: #6b7280;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    pre {
+      margin: 0;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 4px;
+      padding: 6px 8px;
+      font-family: Consolas, monospace;
+      font-size: 8.5pt;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .repo-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 6px;
+      padding: 10px 14px;
+    }
+    .page-break {
+      page-break-before: always;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Trabalho Prático — API REST: Baozi Store</h1>
+    <div class="meta">
+      Aluno: Marcelo Lizeo Bonfim (RU: 5215612) &bull; Disciplina: Desenvolvimento Web Back-End &bull; Profa. Luciane Kanashiro, Me &bull; Tecnologias: Java 21, Spring Boot, Spring Data JPA, H2/MySQL
+    </div>
+  </header>
+
+  <h2>1. Descrição da Situação Fictícia</h2>
+  <div class="story-box">
+    <p>
+      A <strong>Baozi Store</strong> é uma pequena loja que vende <strong>pão chinês</strong>.
+      Para melhorar a organização do negócio, foi criado um sistema simples para controlar clientes, produtos e pedidos.
+    </p>
+    <p>
+      Um cliente chamado <strong>Marcelo5215612</strong> realizou seu cadastro no sistema (em <code>2026-11-26</code>).
+      O produto vendido pela loja chama-se <strong>Baozi Tradicional de Carne</strong> (preço unitário R$ 12,50, em estoque) e é vendido por unidade.
+      Em um determinado momento, o cliente realizou um pedido de <strong>4</strong> unidades do produto.
+      O sistema registra o cliente, o produto comprado e a quantidade solicitada, facilitando o controle da loja.
+    </p>
+  </div>
+
+  <h2>2. Diagrama de Caso de Uso UML</h2>
+  <div class="uml-container">
+    <svg width="650" height="470" viewBox="0 0 650 470" xmlns="http://www.w3.org/2000/svg">
+      <!-- System Boundary -->
+      <rect x="175" y="12" width="460" height="445" rx="8" fill="#f8fafc" stroke="#1e3a8a" stroke-width="2"/>
+      <text x="405" y="34" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="bold" fill="#1e3a8a">
+        API REST - Baozi Store
+      </text>
+
+      <!-- Actor: Usuário da API -->
+      <g stroke="#1f2937" stroke-width="2" fill="none">
+        <circle cx="65" cy="195" r="16"/>
+        <line x1="65" y1="211" x2="65" y2="262"/>
+        <line x1="35" y1="228" x2="95" y2="228"/>
+        <line x1="65" y1="262" x2="40" y2="300"/>
+        <line x1="65" y1="262" x2="90" y2="300"/>
+      </g>
+      <text x="65" y="322" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="bold" fill="#111827">
+        Usuário da API
+      </text>
+
+      <!-- Group Labels -->
+      <text x="200" y="64" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#475569">Cliente</text>
+      <text x="200" y="206" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#475569">Produto</text>
+      <text x="200" y="346" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="bold" fill="#475569">Pedido</text>
+
+      <!-- Use Cases: Cliente -->
+      <g font-family="Segoe UI, Arial, sans-serif" font-size="10.5" fill="#111827" text-anchor="middle">
+        <!-- Row 1 -->
+        <ellipse cx="295" cy="90" rx="75" ry="20" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="295" y="94">Cadastrar Cliente</text>
+        <ellipse cx="490" cy="90" rx="80" ry="20" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="490" y="94">Listar Clientes</text>
+        <!-- Row 2 -->
+        <ellipse cx="295" cy="142" rx="85" ry="20" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="295" y="146">Consultar Cliente por ID</text>
+        <ellipse cx="490" cy="142" rx="80" ry="20" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="490" y="146">Atualizar / Excluir Cliente</text>
+
+        <!-- Use Cases: Produto -->
+        <ellipse cx="295" cy="232" rx="75" ry="20" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="295" y="236">Cadastrar Produto</text>
+        <ellipse cx="490" cy="232" rx="80" ry="20" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="490" y="236">Listar Produtos</text>
+        <ellipse cx="295" cy="284" rx="85" ry="20" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="295" y="288">Consultar Produto por ID</text>
+        <ellipse cx="490" cy="284" rx="80" ry="20" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="490" y="288">Atualizar / Excluir Produto</text>
+
+        <!-- Use Cases: Pedido -->
+        <ellipse cx="295" cy="372" rx="75" ry="20" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="295" y="376">Registrar Pedido</text>
+        <ellipse cx="490" cy="372" rx="80" ry="20" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="490" y="376">Listar Pedidos</text>
+        <ellipse cx="295" cy="424" rx="85" ry="20" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="295" y="428">Consultar Pedido por ID</text>
+        <ellipse cx="490" cy="424" rx="80" ry="20" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+        <text x="490" y="428">Atualizar / Excluir Pedido</text>
+      </g>
+
+      <!-- Associations from Actor -->
+      <g stroke="#64748b" stroke-width="1.2">
+        <line x1="95" y1="225" x2="220" y2="90"/>
+        <line x1="95" y1="228" x2="210" y2="142"/>
+        <line x1="95" y1="232" x2="220" y2="232"/>
+        <line x1="95" y1="236" x2="210" y2="284"/>
+        <line x1="95" y1="242" x2="220" y2="372"/>
+        <line x1="95" y1="246" x2="210" y2="424"/>
+
+        <!-- Horizontal links to right column so diagram remains readable -->
+        <line x1="370" y1="90" x2="410" y2="90" stroke-dasharray="3,3"/>
+        <line x1="380" y1="142" x2="410" y2="142" stroke-dasharray="3,3"/>
+        <line x1="370" y1="232" x2="410" y2="232" stroke-dasharray="3,3"/>
+        <line x1="380" y1="284" x2="410" y2="284" stroke-dasharray="3,3"/>
+        <line x1="370" y1="372" x2="410" y2="372" stroke-dasharray="3,3"/>
+        <line x1="380" y1="424" x2="410" y2="424" stroke-dasharray="3,3"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h2>3. Especificação da API Desenvolvida</h2>
+  <h3>3.1 Entidades e Campos</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Entidade</th>
+        <th>Pacote</th>
+        <th>Atributos e Tipos</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>Cliente</code></td>
+        <td><code>com.baozistore.model</code></td>
+        <td><code>id</code> (Long, PK), <code>nome</code> (String), <code>clienteDesde</code> (LocalDate)</td>
+      </tr>
+      <tr>
+        <td><code>Produto</code></td>
+        <td><code>com.baozistore.model</code></td>
+        <td><code>id</code> (Long, PK), <code>nome</code> (String), <code>preco</code> (BigDecimal), <code>estoque</code> (Boolean)</td>
+      </tr>
+      <tr>
+        <td><code>Pedido</code></td>
+        <td><code>com.baozistore.model</code></td>
+        <td><code>id</code> (Long, PK), <code>clienteId</code> (Long), <code>produtoId</code> (Long), <code>quantidade</code> (Integer)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 Endpoints Implementados</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Entidade</th>
+        <th>Método</th>
+        <th>Endpoint</th>
+        <th>Ação</th>
+        <th>Status de Sucesso</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Cliente</td><td><code>POST</code></td><td><code>/clientes</code></td><td>Cadastrar cliente</td><td>201 Created</td></tr>
+      <tr><td>Cliente</td><td><code>GET</code></td><td><code>/clientes</code></td><td>Listar todos os clientes</td><td>200 OK</td></tr>
+      <tr><td>Cliente</td><td><code>GET</code></td><td><code>/clientes/{id}</code></td><td>Consultar cliente por ID</td><td>200 OK / 404 Not Found</td></tr>
+      <tr><td>Cliente</td><td><code>PUT</code></td><td><code>/clientes/{id}</code></td><td>Atualizar cliente (opcional)</td><td>200 OK / 404 Not Found</td></tr>
+      <tr><td>Cliente</td><td><code>DELETE</code></td><td><code>/clientes/{id}</code></td><td>Apagar cliente</td><td>204 No Content / 404</td></tr>
+
+      <tr><td>Produto</td><td><code>POST</code></td><td><code>/produtos</code></td><td>Cadastrar produto</td><td>201 Created</td></tr>
+      <tr><td>Produto</td><td><code>GET</code></td><td><code>/produtos</code></td><td>Listar todos os produtos</td><td>200 OK</td></tr>
+      <tr><td>Produto</td><td><code>GET</code></td><td><code>/produtos/{id}</code></td><td>Consultar produto por ID</td><td>200 OK / 404 Not Found</td></tr>
+      <tr><td>Produto</td><td><code>PUT</code></td><td><code>/produtos/{id}</code></td><td>Atualizar produto (opcional)</td><td>200 OK / 404 Not Found</td></tr>
+      <tr><td>Produto</td><td><code>DELETE</code></td><td><code>/produtos/{id}</code></td><td>Apagar produto</td><td>204 No Content / 404</td></tr>
+
+      <tr><td>Pedido</td><td><code>POST</code></td><td><code>/pedidos</code></td><td>Registrar pedido (valida IDs)</td><td>201 Created / 400 Bad Request</td></tr>
+      <tr><td>Pedido</td><td><code>GET</code></td><td><code>/pedidos</code></td><td>Listar todos os pedidos</td><td>200 OK</td></tr>
+      <tr><td>Pedido</td><td><code>GET</code></td><td><code>/pedidos/{id}</code></td><td>Consultar pedido por ID</td><td>200 OK / 404 Not Found</td></tr>
+      <tr><td>Pedido</td><td><code>PUT</code></td><td><code>/pedidos/{id}</code></td><td>Atualizar pedido (opcional)</td><td>200 OK / 404 Not Found</td></tr>
+      <tr><td>Pedido</td><td><code>DELETE</code></td><td><code>/pedidos/{id}</code></td><td>Apagar pedido</td><td>204 No Content / 404</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Evidências de Testes da API (Execução Real)</h2>
+
+  <div class="postman-card">
+    <div class="postman-head">
+      <div><span class="method m-post">POST</span>http://localhost:8080/clientes</div>
+      <span class="status-badge">201 Created</span>
+    </div>
+    <div class="postman-body">
+      <div>
+        <div class="pane-label">Request Body (JSON)</div>
+        <pre>{
+  "nome": "Marcelo5215612",
+  "clienteDesde": "2026-11-26"
+}</pre>
+      </div>
+      <div>
+        <div class="pane-label">Response Body (JSON)</div>
+        <pre>{
+  "id": 1,
+  "nome": "Marcelo5215612",
+  "clienteDesde": "2026-11-26"
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="postman-card">
+    <div class="postman-head">
+      <div><span class="method m-post">POST</span>http://localhost:8080/produtos</div>
+      <span class="status-badge">201 Created</span>
+    </div>
+    <div class="postman-body">
+      <div>
+        <div class="pane-label">Request Body (JSON)</div>
+        <pre>{
+  "nome": "Baozi Tradicional de Carne",
+  "preco": 12.50,
+  "estoque": true
+}</pre>
+      </div>
+      <div>
+        <div class="pane-label">Response Body (JSON)</div>
+        <pre>{
+  "id": 1,
+  "nome": "Baozi Tradicional de Carne",
+  "preco": 12.50,
+  "estoque": true
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="postman-card">
+    <div class="postman-head">
+      <div><span class="method m-post">POST</span>http://localhost:8080/pedidos</div>
+      <span class="status-badge">201 Created</span>
+    </div>
+    <div class="postman-body">
+      <div>
+        <div class="pane-label">Request Body (JSON)</div>
+        <pre>{
+  "clienteId": 1,
+  "produtoId": 1,
+  "quantidade": 4
+}</pre>
+      </div>
+      <div>
+        <div class="pane-label">Response Body (JSON)</div>
+        <pre>{
+  "id": 1,
+  "clienteId": 1,
+  "produtoId": 1,
+  "quantidade": 4
+}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="postman-card">
+    <div class="postman-head">
+      <div><span class="method m-get">GET</span>http://localhost:8080/clientes &amp; /produtos &amp; /pedidos (Listagem Geral)</div>
+      <span class="status-badge">200 OK</span>
+    </div>
+    <div class="postman-body single">
+      <div>
+        <div class="pane-label">Responses (GET /clientes, GET /produtos, GET /pedidos)</div>
+        <pre>GET /clientes -> [{"id":1,"nome":"Marcelo5215612","clienteDesde":"2026-11-26"}]
+GET /produtos -> [{"id":1,"nome":"Baozi Tradicional de Carne","preco":12.50,"estoque":true}]
+GET /pedidos  -> [{"id":1,"clienteId":1,"produtoId":1,"quantidade":4}]</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="postman-card">
+    <div class="postman-head">
+      <div><span class="method m-get">GET</span>http://localhost:8080/pedidos/1 (Consulta por ID)</div>
+      <span class="status-badge">200 OK</span>
+    </div>
+    <div class="postman-body single">
+      <div>
+        <div class="pane-label">Response Body (JSON)</div>
+        <pre>{"id":1,"clienteId":1,"produtoId":1,"quantidade":4}</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="postman-card">
+    <div class="postman-head">
+      <div><span class="method m-delete">DELETE</span>http://localhost:8080/pedidos/1 (Exclusão)</div>
+      <span class="status-badge">204 No Content</span>
+    </div>
+    <div class="postman-body single">
+      <div>
+        <div class="pane-label">Verificação posterior (GET /pedidos/1)</div>
+        <pre>DELETE /pedidos/1 -> 204 No Content (corpo vazio)
+GET /pedidos/1    -> 404 Not Found (registro removido com sucesso)</pre>
+      </div>
+    </div>
+  </div>
+
+  <h2>5. Link do Repositório (Código-Fonte)</h2>
+  <div class="repo-box">
+    <strong>Repositório GitHub:</strong> <code>https://github.com/&lt;seu-usuario&gt;/baozi-store</code><br/>
+    <small>(Observação: substitua pelo link real após publicar o diretório do projeto no GitHub.)</small>
+  </div>
+
+</body>
+</html>
