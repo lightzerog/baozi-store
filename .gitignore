@@ -9,3 +9,5 @@ target/
 .classpath
 .project
 *.log
+docs/prints/
+docs/entrega-baozi-store.html
