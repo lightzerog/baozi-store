@@ -85,68 +85,26 @@
       font-family: Consolas, monospace;
       font-size: 9pt;
     }
-    .postman-card {
+    .print-figure {
       border: 1px solid #d1d5db;
       border-radius: 6px;
-      margin-bottom: 12px;
-      overflow: hidden;
+      padding: 8px 10px 10px 10px;
+      margin-bottom: 14px;
+      background: #f8fafc;
       page-break-inside: avoid;
     }
-    .postman-head {
-      background: #1f2937;
-      color: #f9fafb;
-      padding: 6px 10px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-family: Consolas, monospace;
-      font-size: 9.2pt;
-    }
-    .method {
+    .print-caption {
+      font-size: 9.5pt;
       font-weight: bold;
-      padding: 2px 6px;
-      border-radius: 3px;
-      margin-right: 8px;
-      font-size: 8.5pt;
+      color: #1e3a8a;
+      margin-bottom: 6px;
     }
-    .m-post { background: #d97706; color: #fff; }
-    .m-get { background: #059669; color: #fff; }
-    .m-delete { background: #dc2626; color: #fff; }
-    .status-badge {
-      background: #10b981;
-      color: #064e3b;
-      font-weight: bold;
-      padding: 2px 7px;
-      border-radius: 3px;
-      font-size: 8.5pt;
-    }
-    .postman-body {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      padding: 8px 10px;
-      background: #f9fafb;
-    }
-    .postman-body.single {
-      grid-template-columns: 1fr;
-    }
-    .pane-label {
-      font-size: 8pt;
-      font-weight: bold;
-      color: #6b7280;
-      text-transform: uppercase;
-      margin-bottom: 3px;
-    }
-    pre {
-      margin: 0;
-      background: #ffffff;
-      border: 1px solid #e5e7eb;
+    .print-figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border: 1px solid #d1d5db;
       border-radius: 4px;
-      padding: 6px 8px;
-      font-family: Consolas, monospace;
-      font-size: 8.5pt;
-      white-space: pre-wrap;
-      word-break: break-word;
     }
     .repo-box {
       background: #eff6ff;
@@ -325,124 +283,46 @@
     </tbody>
   </table>
 
-  <h2>4. Evidências de Testes da API (Execução Real)</h2>
+  <h2>4. Prints do Postman</h2>
 
-  <div class="postman-card">
-    <div class="postman-head">
-      <div><span class="method m-post">POST</span>http://localhost:8080/clientes</div>
-      <span class="status-badge">201 Created</span>
-    </div>
-    <div class="postman-body">
-      <div>
-        <div class="pane-label">Request Body (JSON)</div>
-        <pre>{
-  "nome": "Marcelo5215612",
-  "clienteDesde": "2026-11-26"
-}</pre>
-      </div>
-      <div>
-        <div class="pane-label">Response Body (JSON)</div>
-        <pre>{
-  "id": 1,
-  "nome": "Marcelo5215612",
-  "clienteDesde": "2026-11-26"
-}</pre>
-      </div>
-    </div>
+  <div class="print-figure">
+    <div class="print-caption">4.1 POST /clientes — Cadastro de Cliente (201 Created)</div>
+    <img src="prints/Captura%20de%20tela%202026-11-28%20003608.png" alt="POST /clientes" />
   </div>
 
-  <div class="postman-card">
-    <div class="postman-head">
-      <div><span class="method m-post">POST</span>http://localhost:8080/produtos</div>
-      <span class="status-badge">201 Created</span>
-    </div>
-    <div class="postman-body">
-      <div>
-        <div class="pane-label">Request Body (JSON)</div>
-        <pre>{
-  "nome": "Baozi Tradicional de Carne",
-  "preco": 12.50,
-  "estoque": true
-}</pre>
-      </div>
-      <div>
-        <div class="pane-label">Response Body (JSON)</div>
-        <pre>{
-  "id": 1,
-  "nome": "Baozi Tradicional de Carne",
-  "preco": 12.50,
-  "estoque": true
-}</pre>
-      </div>
-    </div>
+  <div class="print-figure">
+    <div class="print-caption">4.2 POST /produtos — Cadastro de Produto (201 Created)</div>
+    <img src="prints/Captura%20de%20tela%202026-11-28%20003622.png" alt="POST /produtos" />
   </div>
 
-  <div class="postman-card">
-    <div class="postman-head">
-      <div><span class="method m-post">POST</span>http://localhost:8080/pedidos</div>
-      <span class="status-badge">201 Created</span>
-    </div>
-    <div class="postman-body">
-      <div>
-        <div class="pane-label">Request Body (JSON)</div>
-        <pre>{
-  "clienteId": 1,
-  "produtoId": 1,
-  "quantidade": 4
-}</pre>
-      </div>
-      <div>
-        <div class="pane-label">Response Body (JSON)</div>
-        <pre>{
-  "id": 1,
-  "clienteId": 1,
-  "produtoId": 1,
-  "quantidade": 4
-}</pre>
-      </div>
-    </div>
+  <div class="print-figure">
+    <div class="print-caption">4.3 POST /pedidos — Registro de Pedido (201 Created)</div>
+    <img src="prints/Captura%20de%20tela%202026-11-28%20003635.png" alt="POST /pedidos" />
   </div>
 
-  <div class="postman-card">
-    <div class="postman-head">
-      <div><span class="method m-get">GET</span>http://localhost:8080/clientes &amp; /produtos &amp; /pedidos (Listagem Geral)</div>
-      <span class="status-badge">200 OK</span>
-    </div>
-    <div class="postman-body single">
-      <div>
-        <div class="pane-label">Responses (GET /clientes, GET /produtos, GET /pedidos)</div>
-        <pre>GET /clientes -> [{"id":1,"nome":"Marcelo5215612","clienteDesde":"2026-11-26"}]
-GET /produtos -> [{"id":1,"nome":"Baozi Tradicional de Carne","preco":12.50,"estoque":true}]
-GET /pedidos  -> [{"id":1,"clienteId":1,"produtoId":1,"quantidade":4}]</pre>
-      </div>
-    </div>
+  <div class="print-figure">
+    <div class="print-caption">4.4 GET /clientes — Listagem Geral de Clientes (200 OK)</div>
+    <img src="prints/Captura%20de%20tela%202026-11-28%20003652.png" alt="GET /clientes" />
   </div>
 
-  <div class="postman-card">
-    <div class="postman-head">
-      <div><span class="method m-get">GET</span>http://localhost:8080/pedidos/1 (Consulta por ID)</div>
-      <span class="status-badge">200 OK</span>
-    </div>
-    <div class="postman-body single">
-      <div>
-        <div class="pane-label">Response Body (JSON)</div>
-        <pre>{"id":1,"clienteId":1,"produtoId":1,"quantidade":4}</pre>
-      </div>
-    </div>
+  <div class="print-figure">
+    <div class="print-caption">4.5 GET /produtos — Listagem Geral de Produtos (200 OK)</div>
+    <img src="prints/Captura%20de%20tela%202026-11-28%20003705.png" alt="GET /produtos" />
   </div>
 
-  <div class="postman-card">
-    <div class="postman-head">
-      <div><span class="method m-delete">DELETE</span>http://localhost:8080/pedidos/1 (Exclusão)</div>
-      <span class="status-badge">204 No Content</span>
-    </div>
-    <div class="postman-body single">
-      <div>
-        <div class="pane-label">Verificação posterior (GET /pedidos/1)</div>
-        <pre>DELETE /pedidos/1 -> 204 No Content (corpo vazio)
-GET /pedidos/1    -> 404 Not Found (registro removido com sucesso)</pre>
-      </div>
-    </div>
+  <div class="print-figure">
+    <div class="print-caption">4.6 GET /pedidos — Listagem Geral de Pedidos (200 OK)</div>
+    <img src="prints/Captura%20de%20tela%202026-11-28%20003715.png" alt="GET /pedidos" />
+  </div>
+
+  <div class="print-figure">
+    <div class="print-caption">4.7 GET /pedidos/1 — Consulta de Pedido por ID (200 OK)</div>
+    <img src="prints/Captura%20de%20tela%202026-11-28%20003800.png" alt="GET /pedidos/1" />
+  </div>
+
+  <div class="print-figure">
+    <div class="print-caption">4.8 DELETE /pedidos/1 — Exclusão de Pedido (204 No Content)</div>
+    <img src="prints/Captura%20de%20tela%202026-11-28%20003812.png" alt="DELETE /pedidos/1" />
   </div>
 
   <h2>5. Link do Repositório (Código-Fonte)</h2>
